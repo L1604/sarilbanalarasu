@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Her Şey İçin Özür Dilerim Larasu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-white to-pink-100 min-h-screen flex items-center justify-center p-4">
+    <!-- Ana İçerik Konteyneri -->
+    <div id="main-container" class="text-center transition-opacity duration-500 w-full max-w-xl">
+        <div class="bg-white bg-opacity-70 backdrop-blur-md p-8 rounded-3xl shadow-2xl border border-pink-200">
+            <h1 class="text-4xl md:text-5xl font-bold text-pink-700 mb-8">
+                Her Şey İçin Özür Dilerim Larasu
+            </h1>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <!-- Barışma Butonu -->
+                <button id="reconciliation-btn" class="w-full md:w-auto px-8 py-4 bg-pink-500 hover:bg-pink-600 text-white font-bold text-lg rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-pink-300">
+                    Admir'le Barış ve Mutlu Yarınlara Gidin
+                </button>
+                <!-- Barışmama Butonu -->
+                <button id="denial-btn" class="w-full md:w-auto px-8 py-4 bg-red-500 hover:bg-red-600 text-white font-bold text-lg rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-red-300">
+                    Admir'le Barışma
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mesaj Konteyneri (Başlangıçta Gizli) -->
+    <div id="message-container" class="hidden text-center transition-opacity duration-500 w-full max-w-2xl">
+        <div class="bg-white bg-opacity-70 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-2xl border border-pink-200">
+            <p class="text-lg md:text-xl text-gray-800 leading-relaxed font-semibold">
+                Larasum biliyorum kötü şeyler yaşadık ve tükenmeni de anlayabiliyorum. Sonuçta bir insana o kadar süre boyunca sadece minik bir iğne bile batırsan çileden çıkar. Ben artık böyle şeyler yaşamamızı senin de üzülmeni hiç istemiyorum. Ve sen benimle geleceğe bakarsan benimle olmak istersen ve sarılırsak seninle bunu her şeyin olduğu gibi devam etmesi için bir fırsat olarak görmek yerine bir şans olarak göreceğim. Gel elimi tut ve sarıl. Seni çok seviyorum bebeğim.
+            </p>
+        </div>
+    </div>
+
+    <!-- Reddedilme Mesajı Kutusu (Başlangıçta Gizli) -->
+    <div id="denial-popup" class="hidden fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+        <div class="bg-white p-8 rounded-3xl shadow-xl border-4 border-red-500 text-center transform transition-all duration-300 scale-95 opacity-0">
+            <div class="flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <p class="text-2xl font-bold text-red-700 mb-6">İstek kabul edilemiyor.</p>
+            <button onclick="closeDenialPopup()" class="px-6 py-2 bg-red-500 text-white rounded-full font-semibold shadow-lg hover:bg-red-600 transition-colors duration-200">Tamam</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM elemanlarını seçme
+        const mainContainer = document.getElementById('main-container');
+        const messageContainer = document.getElementById('message-container');
+        const denialPopup = document.getElementById('denial-popup');
+        const reconciliationBtn = document.getElementById('reconciliation-btn');
+        const denialBtn = document.getElementById('denial-btn');
+
+        // Barışma butonuna tıklama olayı
+        reconciliationBtn.addEventListener('click', () => {
+            // Ana konteyneri gizle ve mesaj konteynerini göster
+            mainContainer.style.opacity = '0';
+            setTimeout(() => {
+                mainContainer.classList.add('hidden');
+                messageContainer.classList.remove('hidden');
+                messageContainer.style.opacity = '1';
+            }, 500); // Geçiş efekti için beklet
+        });
+
+        // Barışmama butonuna tıklama olayı
+        denialBtn.addEventListener('click', () => {
+            // Reddedilme mesajı kutusunu göster
+            denialPopup.classList.remove('hidden');
+            // Animasyon için bir gecikme ekle
+            setTimeout(() => {
+                denialPopup.querySelector('div').classList.remove('scale-95', 'opacity-0');
+                denialPopup.querySelector('div').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        });
+
+        // Reddedilme mesajı kutusunu kapatma fonksiyonu
+        function closeDenialPopup() {
+            denialPopup.querySelector('div').classList.remove('scale-100', 'opacity-100');
+            denialPopup.querySelector('div').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                denialPopup.classList.add('hidden');
+            }, 300); // Geçiş efekti için beklet
+        }
+    </script>
+</body>
+</html>
